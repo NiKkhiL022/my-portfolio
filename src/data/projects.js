@@ -59,6 +59,9 @@ import sdk6 from "../assets/images/sdk-project/project-6.png";
 import sdk7 from "../assets/images/sdk-project/project-7.png";
 import sdkMobile from "../assets/images/sdk-project/project-mobile.png";
 
+import modelia1 from "../assets/images/modelia/modelia-1.png";
+import modeliaBanner from "../assets/images/modelia/banner.png";
+
 export const projectsData = [
   {
     id: 9,
@@ -758,6 +761,80 @@ export const projectsData = [
           src: justUpdates1,
           caption:
             "A detailed look at a product page, showcasing the 'Red Sandalwood & Saffron Ritual' with responsive layouts for mobile.",
+        },
+      ],
+      videos: [],
+    },
+  },
+  {
+    id: 10,
+    title: "Modelia AI Studio (Mock)",
+    subtitle: "Client-Side AI Fashion Model Generation UI",
+    description: [
+      "Implemented an end-to-end mock AI image generation experience to validate UX, architecture, and accessibility prior to integrating a real inference backend.",
+      "Focus areas included resilient async workflow (retry/abort), local persistence, image optimization, and an accessible, component-driven React + TypeScript codebase ready for production hardening.",
+    ],
+    imageUrl: modelia1,
+    banner: modeliaBanner,
+    tags: [
+      "React 19",
+      "TypeScript",
+      "TailwindCSS",
+      "Vite",
+      "Accessibility",
+      "Client-Side Mock API",
+    ],
+    link: "/projects/modelia-ai-studio",
+    details: {
+      about: [
+        "Modelia AI Studio is a proof-of-concept interface for generating fashion model imagery with prompt + style conditioning. All AI calls are currently mocked to enable rapid iteration on interaction design, performance, and accessibility before committing to a backend architecture.",
+        "The build emphasizes a clear separation of concerns: presentational components, behavior-focused hooks, side‑effect services, and pure utilities. This keeps the codebase approachable and future-friendly for swapping in real networked inference or worker-based pipelines.",
+      ],
+      responsibilities: [
+        "Architected component + hook structure (generation, upload, history, UI state).",
+        "Implemented resilient generation flow with exponential backoff retries (1s, 2s, 4s) and abort support.",
+        "Built client-side image validation + downscaling for memory/perf constraints.",
+        "Persisted capped generation history (FIFO) via localStorage abstraction.",
+        "Added accessibility affordances: focus states, ARIA live regions, semantic roles.",
+        "Enforced type safety & consistency via strict TypeScript + ESLint type-aware rules.",
+      ],
+      images: [modelia1],
+      blocks: [
+        {
+          type: "text",
+          title: "High-Level Overview",
+          body: "Pure client-side React + TypeScript app (Vite) with Tailwind design tokens. All AI responses are deterministic mock objects allowing UI polish (skeletons, optimistic states) ahead of real inference integration.",
+        },
+        {
+          type: "image",
+          src: modelia1,
+          caption:
+            "Core interface showing prompt + style inputs, generation controls, status feedback, and history list.",
+        },
+        {
+          type: "text",
+          title: "Layered Architecture",
+          body: "components/ (presentational), hooks/ (async + state orchestration), services/ (mock API + persistence), utils/ (pure helpers), types.ts (contracts). This clean stratification simplifies future backend swap or test coverage expansion.",
+        },
+        {
+          type: "text",
+          title: "User Flow",
+          body: "Upload image → optional downscale → enter prompt + style → trigger generation → retry on transient errors → success persisted to history → user can restore prior inputs for iteration.",
+        },
+        {
+          type: "text",
+          title: "Resilience & Control",
+          body: "Exponential backoff retries contained within useGeneration hook, with abort signal checks preventing stale updates. After max attempts the surfaced error enables user-driven retry without UI freeze.",
+        },
+        {
+          type: "text",
+          title: "Accessibility & Performance",
+          body: "Live regions announce status, keyboard navigability preserved, focus outlines visible. Image downscaling + lean dependency set keep bundle tight; no unnecessary global state or polling.",
+        },
+        {
+          type: "text",
+          title: "Future Enhancements",
+          body: "Real inference API integration, streaming progress frames, model selection, dark mode/theming tokens, collaborative session sharing, and web worker offloading for heavier transforms.",
         },
       ],
       videos: [],
